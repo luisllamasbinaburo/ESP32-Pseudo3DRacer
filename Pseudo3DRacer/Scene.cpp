@@ -62,33 +62,56 @@ void Scene::update(uint32_t dt) {
     draw();
 }
 void Scene::car(int x,int y,int r,Color paint) {
-    Color dark=rgb(23,12,43);
-    oval(x,y,r+2,r/5,dark);
-    if(r<5) { box(x-r,y-r,2*r+1,r,paint); return; }
-    int h=r*4/5;
-    for(int s:{-1,1}) box(x+s*r*3/4-r/6,y-h/2,r/3+1,h/2+1,dark);
-    for(int j=0;j<h;j++) {
-        int a=r-(j>h/2?(j-h/2)*4/5:0);
-        Color c=j<h/4?dark:j>h/2?rgb(47,37,96):paint;
-        if(j==h-1 || j==h/2) c=mix(paint,65535,102);
-        box(x-a,y-j,2*a+1,1,c);
-        if(j>h/2 && j<h-1) {
-            box(x-a,y-j,2,1,paint); box(x+a-1,y-j,2,1,paint);
-            dot(x-a+3,y-j,rgb(130,192,248));
+    // Mirrored rear elevation. Keep the wide tyres, louvres and twin lamps
+    // legible even when the sprite is scaled down for an approaching car.
+    static const char* half[]={
+        "hhhhhhhhhhhhhh",
+        "rrrrrrrrrrrrrrrh",
+        "gggggggggggwwgrrh",
+        "bbbbbbbbbbbbbbgrrh",
+        "gggggggggggggwggrrh",
+        "bbbbbbbbbbbbbbbbsrrh..hh",
+        "ggggggggggggggggssrrh.dk",
+        "sssssssssssssssrrrrrrhk",
+        "hhhhhrrrrrrrrrrrrhhhhh",
+        "rrrrrrrrrrrrrrrrrrrrrr",
+        "dddddddddddddddddddddd",
+        "kkkkkkkkkkktttkktttkkd",
+        "ssssssssssktytkktytkkd",
+        "kkkkkkkkkkktttkktttkkd",
+        "dddddddddddddddddddddd",
+        "rrrrrrrrrrrrrrrrrrrrrr",
+        "pppppddddddddddddddddd",
+        "pkkkpddddddddddddddddk",
+        "pppppkkkkkkkkkkkkkkkkk",
+        "kkkkkkkwwkwwkkkkkbkkbk",
+        ".....kkbbkbbkk..kkkkkk",
+        "................kkkkkk"
+    };
+    Color dark=rgb(15,9,29);
+    oval(x,y,r+3,r/6,dark);
+    if(r<6) {
+        box(x-r,y-r,2*r+1,r,paint);
+        box(x-r+1,y-r-1,2*r-1,2,dark);
+        dot(x-r,y-1,65535); dot(x+r,y-1,65535);
+        return;
+    }
+    const Color colors[]={paint,mix(paint,65535,141),mix(paint,dark,123),
+        rgb(39,23,54),dark,rgb(97,105,159),rgb(38,34,72),
+        rgb(255,45,29),rgb(255,217,93),rgb(255,231,173),rgb(155,164,188)};
+    const char* keys="rhdskgbtypw";
+    int height=r+1;
+    for(int j=0;j<height;j++) {
+        const char* row=half[j*22/height];
+        int length=int(strlen(row));
+        for(int i=0;i<=(r*23)/21;i++) {
+            int u=i*21/r;
+            if(u>=length || row[u]=='.') continue;
+            Color c=colors[strchr(keys,row[u])-keys];
+            dot(x-i,y-height+1+j,c);
+            dot(x+i,y-height+1+j,c);
         }
     }
-    box(x-r,y-h/2,2*r+1,2,dark);
-    if(r>10) {
-        box(x-r+2,y-h/2-2,2*r-3,2,paint);
-        box(x-r+4,y-h/2-2,2*r-7,1,mix(paint,65535,117));
-        for(int k=-2;k<=2;k++) box(x+k*3,y-2,2,1,rgb(103,71,112));
-    }
-    for(int s:{-1,1}) {
-        int u=x+s*r*2/3-r/5;
-        box(u,y-h/2+2,2*r/5,2,rgb(255,73,54));
-        box(u,y-h/2+2,r/6,1,rgb(255,234,138));
-    }
-    box(x-r/5,y-h/3,2*r/5,2,rgb(251,218,156));
 }
 void Scene::palm(int x,int y,int h) {
     for(int j=0;j<h;j++) {

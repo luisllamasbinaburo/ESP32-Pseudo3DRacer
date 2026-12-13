@@ -19,7 +19,7 @@ Hold A to steer left or B to steer right. The car accelerates automatically. Sta
 
 ## How it works
 
-The renderer projects road strips by distance and clips them against the nearest hill crest. Two periodic curves define bends and elevation. The moving mountain skyline, palms, striped shoulders and lane markings give a sense of depth. Twelve traffic cars move at different speeds. A collision slows the player and briefly flashes the car.
+The cars use mirrored pixel art with twin tail lamps, rear window louvres and chrome exhausts. The renderer projects road strips by distance and clips them against the nearest hill crest. Two periodic curves define bends and elevation. The moving mountain skyline, palms, striped shoulders and lane markings give a sense of depth. Twelve traffic cars move at different speeds. A collision slows the player and briefly flashes the car.
 
 The ESP32 draws each frame in C++ on a 240 × 135 RGB565 canvas. The canvas uses 64,800 bytes. Two eight-row DMA strips let the sketch prepare one strip while the previous strip travels to the display. The Core2 scales the canvas during transfer.
 
